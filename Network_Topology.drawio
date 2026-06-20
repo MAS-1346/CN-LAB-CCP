@@ -1,0 +1,128 @@
+<mxfile host="app.diagrams.net" modified="2026-06-19T12:00:00.000Z" agent="NetworkProject" version="24.0.0" etag="network_project" type="device">
+  <diagram name="Network Topology" id="network-topology">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;Apex Manufacturing - Secure Network Topology&lt;/b&gt;&lt;br&gt;Router-on-a-Stick with VLAN Segmentation" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="350" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Router -->
+        <mxCell id="router" value="&lt;b&gt;Router0&lt;/b&gt;&lt;br&gt;Cisco 2911 ISR&lt;br&gt;192.168.10.1/20/30" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="480" y="200" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Router sub-interfaces label -->
+        <mxCell id="router-ifs" value="Gi0/0.10 (VLAN 10)&lt;br&gt;Gi0/0.20 (VLAN 20)&lt;br&gt;Gi0/0.30 (VLAN 30)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="630" y="200" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Switch -->
+        <mxCell id="switch" value="&lt;b&gt;Switch0&lt;/b&gt;&lt;br&gt;Cisco 2960&lt;br&gt;Layer-2 Access" style="shape=switch;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="480" y="360" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Trunk connection -->
+        <mxCell id="trunk-link" value="Gi0/0 -- Gi0/1&lt;br&gt;802.1Q Trunk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#d6b656;" parent="1" source="router" target="switch" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- VLAN 10 - Sales -->
+        <mxCell id="vlan10-box" value="&lt;b&gt;VLAN 10 - Sales&lt;/b&gt;&lt;br&gt;192.168.10.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="50" y="520" width="280" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pc-sales" value="&lt;b&gt;PC-Sales&lt;/b&gt;&lt;br&gt;192.168.10.10&lt;br&gt;DHCP" style="shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#e1d5e7;strokeColor=#9673a6;html=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="570" width="60" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kali" value="&lt;b&gt;Kali-Attacker&lt;/b&gt;&lt;br&gt;192.168.10.11&lt;br&gt;Static IP" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;fillColor=#f8cecc;strokeColor=#b85450;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="570" width="60" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sales-link" value="Fa0/1, Fa0/2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;" parent="1" source="switch" target="vlan10-box" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- VLAN 20 - Engineering -->
+        <mxCell id="vlan20-box" value="&lt;b&gt;VLAN 20 - Engineering&lt;/b&gt;&lt;br&gt;192.168.20.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=center;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="400" y="520" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pc-eng" value="&lt;b&gt;PC-ENG&lt;/b&gt;&lt;br&gt;192.168.20.10&lt;br&gt;DHCP" style="shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#d5e8d4;strokeColor=#82b366;html=1;" parent="1" vertex="1">
+          <mxGeometry x="460" y="570" width="60" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eng-link" value="Fa0/11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;" parent="1" source="switch" target="vlan20-box" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- VLAN 30 - Admin -->
+        <mxCell id="vlan30-box" value="&lt;b&gt;VLAN 30 - Admin &amp;amp; Servers&lt;/b&gt;&lt;br&gt;192.168.30.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=center;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="670" y="520" width="380" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pc-admin" value="&lt;b&gt;PC-Admin&lt;/b&gt;&lt;br&gt;192.168.30.10&lt;br&gt;DHCP" style="shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#dae8fc;strokeColor=#6c8ebf;html=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="570" width="60" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="webserver" value="&lt;b&gt;Ubuntu WebServer&lt;/b&gt;&lt;br&gt;192.168.30.50&lt;br&gt;HTTP Port 80" style="shape=mxgraph.cisco.servers.server;fillColor=#dae8fc;strokeColor=#6c8ebf;html=1;" parent="1" vertex="1">
+          <mxGeometry x="840" y="565" width="70" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="admin-link" value="Fa0/21, Fa0/22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="switch" target="vlan30-box" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ACL Blocking Indicator -->
+        <mxCell id="acl-block" value="&lt;b&gt;ACL BLOCK&lt;/b&gt;&lt;br&gt;Deny Sales → Admin&lt;br&gt;Applied: Gi0/0.10 IN" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="720" y="170" width="120" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="acl-arrow" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;dashed=1;" parent="1" source="acl-block" target="router" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DHCP Snooping Label -->
+        <mxCell id="dhcp-label" value="DHCP Snooping&lt;br&gt;Enabled: VLAN 10,20,30&lt;br&gt;Trusted: Gi0/1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="290" y="370" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dhcp-arrow" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d6b656;dashed=1;" parent="1" source="dhcp-label" target="switch" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DoS Attack Arrow -->
+        <mxCell id="dos-arrow" value="DoS Attack&lt;br&gt;Port 80 Flood" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;strokeWidth=2;dashed=1;dashPattern=1 1;" parent="1" source="kali" target="webserver" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="680" />
+              <mxPoint x="875" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;━━ Trunk Link (802.1Q)&lt;br&gt;━ VLAN Access Link&lt;br&gt;- - DoS Attack Path&lt;br&gt;◆ ACL Policy Applied&lt;br&gt;◇ DHCP Snooping Trust" style="text;html=1;strokeColor=#999999;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;spacingLeft=10;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="50" y="80" width="180" height="110" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
